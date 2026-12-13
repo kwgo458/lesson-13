@@ -92,5 +92,8 @@ document.querySelectorAll('.js-add-to-cart')
 
       const addedVisibility = document.querySelector(`.js-added-to-cart-${productId}`);
       addedVisibility.classList.add("visible-now");
+      setTimeout(() => {
+        addedVisibility.classList.remove("visible-now");
+      }, 2000)
     });
   });

@@ -56,6 +56,8 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+const addedMessageTimeouts = {};
+
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click', () => {
@@ -92,8 +94,17 @@ document.querySelectorAll('.js-add-to-cart')
 
       const addedVisibility = document.querySelector(`.js-added-to-cart-${productId}`);
       addedVisibility.classList.add("visible-now");
-      setTimeout(() => {
+
+      const previousTimeoutId = addedMessageTimeouts[productId];
+
+      if (previousTimeoutId) {
+        clearTimeout(previousTimeoutId)
+      }
+      
+      const timeoutId = setTimeout(() => {
         addedVisibility.classList.remove("visible-now");
-      }, 2000)
+      }, 2000);
+
+      addedMessageTimeouts[productId] = timeoutId;
     });
   });
